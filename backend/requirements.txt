@@ -1,0 +1,7 @@
+dnspython==2.6.1
+reportlab==4.2.2
+fastapi==0.115.5
+uvicorn==0.32.0
+python-multipart==0.0.6
+pydantic==2.10.4
+sqlalchemy==2.0.19
