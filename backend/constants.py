@@ -36,3 +36,8 @@ INTERPRETATION_NO_IPV6_MAIL: Final[str] = "No IPv6, Mail Present (Upgrade Needed
 INTERPRETATION_NO_IPV6_NO_MAIL: Final[str] = "No IPv6, No Mail (Critical Gap)"
 INTERPRETATION_DOMAIN_INVALID: Final[str] = "Domain Invalid"
 INTERPRETATION_DNS_ERROR: Final[str] = "DNS Resolution Error"
+
+WWW_AAAA_NOT_CHECKED: Final[str] = "NOT_CHECKED"
+IPV6_INTERPRETATION_SUPPORTED: Final[str] = "IPv6 Ready"
+IPV6_INTERPRETATION_WWW_ONLY: Final[str] = "IPv6 available via www (CDN)"
+IPV6_INTERPRETATION_NONE: Final[str] = "No IPv6 support"

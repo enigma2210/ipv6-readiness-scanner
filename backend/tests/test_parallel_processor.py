@@ -15,6 +15,7 @@ class TestParallelProcessor(unittest.TestCase):
             DNSQueryResult(status=DNSStatus.FOUND, data=["10 mx.alpha.example"]),
             DNSQueryResult(status=DNSStatus.NOT_FOUND, data=[]),
             DNSQueryResult(status=DNSStatus.NOT_FOUND, data=[]),
+            DNSQueryResult(status=DNSStatus.NOT_FOUND, data=[]),
             DNSQueryResult(status=DNSStatus.FOUND, data=["2001:db8::3"]),
             DNSQueryResult(status=DNSStatus.NOT_FOUND, data=[]),
         ]

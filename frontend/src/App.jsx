@@ -3,6 +3,10 @@ import { BASE_URL } from "./config/api";
 
 const STATUS_FOUND = "FOUND";
 
+function isFinalIpv6Found(item) {
+  return (item?.final_ipv6_status ?? item?.aaaa?.status) === STATUS_FOUND;
+}
+
 function parseDomains(inputText) {
   return Array.from(
     new Set(
@@ -56,7 +60,7 @@ async function fetchJsonOrThrow(url, options = undefined) {
 function buildCsv(results) {
   const header = ["Domain", "IPv6", "Mail", "Status"];
   const rows = results.map((item) => {
-    const hasIpv6 = item?.aaaa?.status === STATUS_FOUND ? "Yes" : "No";
+    const hasIpv6 = isFinalIpv6Found(item) ? "Yes" : "No";
     const hasMail = item?.mx?.status === STATUS_FOUND ? "Yes" : "No";
     return [item.domain ?? "", hasIpv6, hasMail, item.interpretation ?? ""];
   });
@@ -103,7 +107,7 @@ export default function App() {
 
   const metrics = useMemo(() => {
     const total = results.length;
-    const ipv6Ready = results.filter((item) => item?.aaaa?.status === STATUS_FOUND).length;
+    const ipv6Ready = results.filter((item) => isFinalIpv6Found(item)).length;
     const missingIpv6 = total - ipv6Ready;
     return { total, ipv6Ready, missingIpv6 };
   }, [results]);
@@ -242,7 +246,7 @@ export default function App() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {results.map((item) => {
-                    const hasIpv6 = item?.aaaa?.status === STATUS_FOUND;
+                    const hasIpv6 = isFinalIpv6Found(item);
                     const hasMail = item?.mx?.status === STATUS_FOUND;
                     return (
                       <tr key={item.domain} className="transition hover:bg-slate-50">

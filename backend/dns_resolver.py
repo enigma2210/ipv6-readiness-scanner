@@ -167,6 +167,17 @@ class DNSResolver:
             try:
                 dns_response = dns_client.resolve(domain, record_type)
                 response_data = self._format_answer(dns_response, record_type)
+
+                log_event(
+                    self.logger,
+                    logging.INFO,
+                    "dns_query_success",
+                    domain=domain,
+                    record_type=record_type,
+                    resolver=resolver_ip,
+                    resolved_addresses=response_data,
+                )
+
                 return self._build_result(
                     status=DNSStatus.FOUND,
                     data=response_data,
@@ -213,9 +224,34 @@ class DNSResolver:
                     resolvers_tried=resolvers_tried,
                     errors=resolver_errors,
                 )
-            except (dns.resolver.Timeout, dns.resolver.NoNameservers) as exc:
-                # Timeout/NoNameservers are transport or resolver failures and are retryable.
-                # They must never be mapped to NOT_FOUND or NXDOMAIN.
+            except dns.resolver.Timeout as exc:
+                # Timeout is retryable and non-authoritative for existence checks.
+                resolver_errors.append(self._build_error_info(resolver_ip, exc))
+
+                log_event(
+                    self.logger,
+                    logging.WARNING,
+                    "dns_timeout",
+                    domain=domain,
+                    record_type=record_type,
+                    resolver=resolver_ip,
+                    error_type=type(exc).__name__,
+                    error=str(exc),
+                )
+
+                log_event(
+                    self.logger,
+                    logging.WARNING,
+                    "dns_retryable_failure",
+                    domain=domain,
+                    record_type=record_type,
+                    resolver=resolver_ip,
+                    error_type=type(exc).__name__,
+                    error=str(exc),
+                )
+                continue
+            except dns.resolver.NoNameservers as exc:
+                # No nameserver response is retryable and non-authoritative.
                 resolver_errors.append(self._build_error_info(resolver_ip, exc))
                 log_event(
                     self.logger,
