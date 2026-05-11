@@ -30,7 +30,7 @@ After analysis, you get:
 
 Please install these before you start:
 
-* Python 3.11 or newer
+* Python 3.11 or 3.12
 * Node.js 18 or newer
 * Internet connection (required for DNS checks)
 
