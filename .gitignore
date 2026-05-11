@@ -15,6 +15,7 @@ env/
 node_modules/
 dist/
 build/
+package-lock.json
 
 # Environment variables
 .env
@@ -31,4 +32,4 @@ Thumbs.db
 backend/output/
 *.pdf
 *.csv
-*.json
+backend/output/*.json
